@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Blood Bank Management System</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-tint"></i>
+                <span>BloodBank Smart</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#donate" class="nav-link">Donate</a></li>
+                <li><a href="#request" class="nav-link">Request Blood</a></li>
+                <li><a href="#inventory" class="nav-link">Inventory</a></li>
+                <li><a href="#donors" class="nav-link">Donors</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Smart Blood Bank Management System</h1>
+            <p>Using KNN Algorithm for Intelligent Donor Matching</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showSection('donate')">Become a Donor</button>
+                <button class="btn btn-secondary" onclick="showSection('request')">Request Blood</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donor Registration Section -->
+    <section id="donate" class="section hidden">
+        <div class="container">
+            <h2>Register as Blood Donor</h2>
+            <form id="donorForm" class="form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="donorName">Full Name *</label>
+                        <input type="text" id="donorName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donorBloodGroup">Blood Group *</label>
+                        <select id="donorBloodGroup" name="blood_group" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="donorEmail">Email *</label>
+                        <input type="email" id="donorEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donorPhone">Phone *</label>
+                        <input type="tel" id="donorPhone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donorLocation">Location *</label>
+                        <input type="text" id="donorLocation" name="location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donorAge">Age *</label>
+                        <input type="number" id="donorAge" name="age" min="18" max="65" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastDonation">Last Donation Date</label>
+                        <input type="date" id="lastDonation" name="last_donation_date">
+                    </div>
+                    <div class="form-group">
+                        <label for="healthStatus">Health Status</label>
+                        <select id="healthStatus" name="health_status">
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good" selected>Good</option>
+                            <option value="Fair">Fair</option>
+                            <option value="Poor">Poor</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Register as Donor</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Blood Request Section -->
+    <section id="request" class="section hidden">
+        <div class="container">
+            <h2>Request Blood</h2>
+            <form id="requestForm" class="form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name *</label>
+                        <input type="text" id="patientName" name="patient_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="requestBloodGroup">Blood Group Required *</label>
+                        <select id="requestBloodGroup" name="blood_group" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="unitsRequired">Units Required *</label>
+                        <input type="number" id="unitsRequired" name="units_required" min="1" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hospital">Hospital *</label>
+                        <input type="text" id="hospital" name="hospital" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="urgency">Urgency *</label>
+                        <select id="urgency" name="urgency" required>
+                            <option value="Low">Low</option>
+                            <option value="Normal" selected>Normal</option>
+                            <option value="High">High</option>
+                            <option value="Emergency">Emergency</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Number *</label>
+                        <input type="tel" id="contactNumber" name="contact_number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="requestLocation">Location *</label>
+                        <input type="text" id="requestLocation" name="location" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+                <button type="button" class="btn btn-secondary" onclick="findDonors()">Find Matching Donors</button>
+            </form>
+            
+            <!-- Donor Matching Results -->
+            <div id="matchingResults" class="results-section hidden">
+                <h3>Matching Donors Found</h3>
+                <div id="donorsList" class="cards-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inventory Section -->
+    <section id="inventory" class="section">
+        <div class="container">
+            <h2>Blood Inventory</h2>
+            <div id="inventoryGrid" class="inventory-grid"></div>
+        </div>
+    </section>
+
+    <!-- Donors List Section -->
+    <section id="donors" class="section">
+        <div class="container">
+            <h2>Registered Donors</h2>
+            <div id="donorsTable" class="table-container"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Smart Blood Bank Management System. CSE Major Project.</p>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>
